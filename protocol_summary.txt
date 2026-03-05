@@ -1,0 +1,26 @@
+MM-WHS SSDA PROTOCOL SUMMARY
+========================================
+Processed root: D:\SSDA_MM_WHS\data\processed
+Seeds: [0, 1, 2]
+CT val ratio: 0.2
+MRI test ratio: 0.2
+MRI labeled (k-shot): 4
+
+---- FIXED SPLIT ----
+CT train volumes: 16
+CT val volumes: 4
+MRI test volumes (fixed across seeds): 4
+MRI pool for labeled/unlabeled: 16
+
+---- SEED 0 ----
+MRI labeled: 4
+MRI unlabeled: 12
+
+---- SEED 1 ----
+MRI labeled: 4
+MRI unlabeled: 12
+
+---- SEED 2 ----
+MRI labeled: 4
+MRI unlabeled: 12
+

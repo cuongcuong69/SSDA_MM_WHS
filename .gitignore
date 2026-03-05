@@ -1,0 +1,59 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+notebook_outputs/
+
+# Data and artifacts (project-specific)
+data/
+models/
+experiments/
+inferences/
+baseline source only/wandb/
+baseline target oracle/wandb/
+baseline target-k only/wandb/
+ssl_methods/**/wandb/
+ssda_baseline_mean_teacher/wandb/
+
+# Training outputs / checkpoints
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.tfevents.*
+
+# Logs
+*.log
+logs/
+wandb/
+mlruns/
+lightning_logs/

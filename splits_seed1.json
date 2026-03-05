@@ -1,0 +1,56 @@
+{
+    "CT": {
+        "train": [
+            "HEART-1010",
+            "HEART-1014",
+            "HEART-1016",
+            "HEART-1019",
+            "HEART-1007",
+            "HEART-1013",
+            "HEART-1018",
+            "HEART-1011",
+            "HEART-1002",
+            "HEART-1012",
+            "HEART-1003",
+            "HEART-1017",
+            "HEART-1008",
+            "HEART-1009",
+            "HEART-1001",
+            "HEART-1004"
+        ],
+        "val": [
+            "HEART-1020",
+            "HEART-1006",
+            "HEART-1015",
+            "HEART-1005"
+        ]
+    },
+    "MRI": {
+        "labeled": [
+            "HEART-1009",
+            "HEART-1008",
+            "HEART-1016",
+            "HEART-1013"
+        ],
+        "unlabeled": [
+            "HEART-1018",
+            "HEART-1003",
+            "HEART-1002",
+            "HEART-1015",
+            "HEART-1007",
+            "HEART-1001",
+            "HEART-1010",
+            "HEART-1004",
+            "HEART-1017",
+            "HEART-1012",
+            "HEART-1011",
+            "HEART-1005"
+        ],
+        "test": [
+            "HEART-1014",
+            "HEART-1020",
+            "HEART-1006",
+            "HEART-1019"
+        ]
+    }
+}
