@@ -74,23 +74,23 @@ from data.dataloader_2D import make_mmwhs_loaders_from_split_json
 # CONFIG
 # ============================================================
 CFG: Dict[str, Any] = {
-    "EXP_NAME": "baseline_source_only",
+    "EXP_NAME": "baseline_source_only_resample",
     "SEED": 0,
 
     "SPLIT_JSON": str(ROOT / "splits_seed0.json"),
-    "PROCESSED_ROOT": str(ROOT / "data" / "processed"),
+    "PROCESSED_ROOT": str(ROOT / "data" / "processed2"),
 
     "DEVICE": "cuda" if torch.cuda.is_available() else "cpu",
     "AMP": True,
 
     "N_CHANNELS": 1,
-    "N_CLASSES": 5,  # 0..4
+    "N_CLASSES": 8,  # 0..7 (7 cấu trúc + background)
 
     "BATCH_SIZE": 16,
     "NUM_WORKERS": 0,
     "PIN_MEMORY": True,
 
-    "EPOCHS": 50,
+    "EPOCHS": 70,
     "WARMUP_EPOCHS": 5,
     "LR_BASE": 3e-4,
     "LR_MIN": 1e-6,
@@ -108,17 +108,17 @@ CFG: Dict[str, Any] = {
 
     # wandb
     "W_USE": True,
-    "W_PROJECT": "SSDA_MM_WHS",
+    "W_PROJECT": "SSDA_MM_WHS_7C",
 
     # overlay config
     "LOG_VAL_OVERLAYS": True,
     "LOG_TEST_OVERLAYS": True,
-    "W_LOG_OVERLAY_MAX": 100,
+    "W_LOG_OVERLAY_MAX": 108,
     "OVERLAY_ONLY_FOREGROUND": True,
 
     # checkpoint/resume
     "SAVE_DIR": str(ROOT / "experiments" / "baseline_source_only"),
-    "AUTO_RESUME": True,
+    "AUTO_RESUME": False,
 
     # (MỚI) Nếu bạn muốn resume từ 1 checkpoint bất kỳ thì dán path vào đây.
     # Ví dụ: r"D:\SSDA_MM_WHS\experiments\baseline_source_only\baseline_source_only\best.pt"
@@ -367,10 +367,13 @@ def build_warmup_cosine_lambda(
 # ============================================================
 COLOR_MAP = {
     0: (0, 0, 0),
-    1: (255, 0, 0),      # AA
-    2: (0, 255, 0),      # LAC
-    3: (0, 128, 255),    # LVC
-    4: (255, 255, 0),    # MYO
+    1: (255, 255, 0),    # LV cavity
+    2: (0, 128, 255),    # RV cavity
+    3: (0, 255, 0),      # LA cavity
+    4: (255, 0, 255),    # RA cavity
+    5: (255, 128, 0),    # LV myocardium
+    6: (255, 0, 0),      # Ascending aorta
+    7: (0, 255, 255),    # Pulmonary artery
 }
 
 

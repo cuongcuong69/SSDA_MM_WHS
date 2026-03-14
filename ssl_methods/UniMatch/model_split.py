@@ -19,7 +19,7 @@ class UnetSplit(nn.Module):
     - decoder nhận (x5, skips) -> logits
     """
 
-    def __init__(self, n_channels: int = 1, n_classes: int = 5):
+    def __init__(self, n_channels: int = 1, n_classes: int = 8):
         super().__init__()
         self.net = Unet(n_channels=n_channels, n_classes=n_classes)
 

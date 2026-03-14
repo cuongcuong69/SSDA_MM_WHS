@@ -94,7 +94,7 @@ CFG: Dict[str, Any] = {
     "AMP": True,
 
     "N_CHANNELS": 1,
-    "N_CLASSES": 5,  # 0..4
+    "N_CLASSES": 8,  # 0..7 (7 cấu trúc + background)
 
     "BATCH_SIZE": 16,
     "NUM_WORKERS": 0,
@@ -377,10 +377,13 @@ def build_warmup_cosine_lambda(total_epochs: int, warmup_epochs: int, lr_base: f
 # ============================================================
 COLOR_MAP = {
     0: (0, 0, 0),
-    1: (255, 0, 0),
-    2: (0, 255, 0),
-    3: (0, 128, 255),
-    4: (255, 255, 0),
+    1: (255, 255, 0),    # LV cavity
+    2: (0, 128, 255),    # RV cavity
+    3: (0, 255, 0),      # LA cavity
+    4: (255, 0, 255),    # RA cavity
+    5: (255, 128, 0),    # LV myocardium
+    6: (255, 0, 0),      # Ascending aorta
+    7: (0, 255, 255),    # Pulmonary artery
 }
 
 

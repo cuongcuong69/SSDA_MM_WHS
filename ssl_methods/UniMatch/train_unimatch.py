@@ -53,10 +53,13 @@ from ssl_methods.UniMatch.utils import (
 # =========================================================
 COLOR_MAP = {
     0: (0, 0, 0),
-    1: (255, 0, 0),      # class 1
-    2: (0, 255, 0),      # class 2
-    3: (0, 128, 255),    # class 3
-    4: (255, 255, 0),    # class 4
+    1: (255, 255, 0),    # LV cavity
+    2: (0, 128, 255),    # RV cavity
+    3: (0, 255, 0),      # LA cavity
+    4: (255, 0, 255),    # RA cavity
+    5: (255, 128, 0),    # LV myocardium
+    6: (255, 0, 0),      # Ascending aorta
+    7: (0, 255, 255),    # Pulmonary artery
 }
 
 
@@ -88,7 +91,7 @@ def _overlay(gray01: np.ndarray, mask: np.ndarray, alpha: float = 0.45) -> np.nd
 # CONFIG (ĐÃ FIX SẠCH KÝ TỰ LẠ)
 # =========================================================
 CFG: Dict[str, Any] = {
-    "EXP_NAME": "unimatch_1cases",
+    "EXP_NAME": "unimatch_2cases",
     "SEED": 0,
 
     "SPLIT_JSON": str(ROOT / "splits_seed0.json"),
@@ -98,7 +101,7 @@ CFG: Dict[str, Any] = {
     "AMP": True,
 
     "N_CHANNELS": 1,
-    "N_CLASSES": 5,
+    "N_CLASSES": 8,
 
     # batch
     "BATCH_L": 4,
@@ -107,7 +110,7 @@ CFG: Dict[str, Any] = {
     "PIN_MEMORY": True,
 
     # train
-    "EPOCHS": 60,
+    "EPOCHS": 70,
     "LR": 3e-4,
     "WEIGHT_DECAY": 1e-4,
     "LR_MIN": 1e-6,
@@ -130,7 +133,7 @@ CFG: Dict[str, Any] = {
 
     # wandb
     "W_USE": True,
-    "W_PROJECT": "SSL_MM_WHS",
+    "W_PROJECT": "SSL_MM_WHS_7C",
 
     # overlay
     "LOG_VAL_OVERLAYS": True,

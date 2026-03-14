@@ -77,7 +77,7 @@ from data.dataloader_2D import make_mmwhs_loaders_from_split_json
 # CONFIG
 # ============================================================
 CFG: Dict[str, Any] = {
-    "EXP_NAME": "baseline_target_2_only(train)",
+    "EXP_NAME": "baseline_target_2_only_train",
     "SEED": 0,
 
     "SPLIT_JSON": str(ROOT / "splits_seed0.json"),
@@ -87,14 +87,14 @@ CFG: Dict[str, Any] = {
     "AMP": True,
 
     "N_CHANNELS": 1,
-    "N_CLASSES": 5,  # 0..4
+    "N_CLASSES": 8,  # 0..7 (7 cấu trúc + background)
 
     "BATCH_SIZE": 16,
     "NUM_WORKERS": 0,
     "PIN_MEMORY": True,
 
-    "EPOCHS": 50,
-    "WARMUP_EPOCHS": 3,
+    "EPOCHS": 70,
+    "WARMUP_EPOCHS": 5,
     "LR_MIN": 1e-6,
     "WEIGHT_DECAY": 1e-4,
 
@@ -109,7 +109,7 @@ CFG: Dict[str, Any] = {
     "LR_BASE_FINETUNE": 1e-4,
 
     # checkpoint cho fine-tune (chỉ dùng khi TRAIN_MODE="finetune")
-    "FINETUNE_CKPT": r"../experiments/baseline_source_only/baseline_source_only/best.pt",
+    "FINETUNE_CKPT": r"",
 
     # "weights" (chỉ load model) hoặc "full" (load cả optimizer/scheduler/scaler nếu cùng format)
     "FINETUNE_LOAD": "weights",
@@ -126,7 +126,7 @@ CFG: Dict[str, Any] = {
 
     # wandb
     "W_USE": True,
-    "W_PROJECT": "SSDA_MM_WHS",
+    "W_PROJECT": "SSDA_MM_WHS_7C",
 
     # overlay config
     "LOG_VAL_OVERLAYS": True,
@@ -383,10 +383,13 @@ def build_warmup_cosine_lambda(
 # ============================================================
 COLOR_MAP = {
     0: (0, 0, 0),
-    1: (255, 0, 0),      # AA
-    2: (0, 255, 0),      # LAC
-    3: (0, 128, 255),    # LVC
-    4: (255, 255, 0),    # MYO
+    1: (255, 255, 0),    # LV cavity
+    2: (0, 128, 255),    # RV cavity
+    3: (0, 255, 0),      # LA cavity
+    4: (255, 0, 255),    # RA cavity
+    5: (255, 128, 0),    # LV myocardium
+    6: (255, 0, 0),      # Ascending aorta
+    7: (0, 255, 255),    # Pulmonary artery
 }
 
 
